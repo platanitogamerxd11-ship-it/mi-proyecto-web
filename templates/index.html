@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Nuestros Productos</h2>
+<div class="row">
+    {% for p in productos %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ p.nombre }}</h5>
+                <p class="card-text">{{ p.descripcion }}</p>
+                <p class="fw-bold">{{ p.precio }}€</p>
+                <a href="/añadir/{{ p.id }}" class="btn btn-dark">Añadir al carrito</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    {% if not productos %}
+        <p>No hay productos aún. <a href="/admin">Añade desde el panel admin</a></p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Tu Carrito</h2>
+{% if productos %}
+<table class="table">
+    <thead><tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th></tr></thead>
+    <tbody>
+    {% for item in productos %}
+    <tr>
+        <td>{{ item.producto.nombre }}</td>
+        <td>{{ item.producto.precio }}€</td>
+        <td>{{ item.cantidad }}</td>
+        <td>{{ item.producto.precio * item.cantidad }}€</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+<h4>Total: {{ total }}€</h4>
+<button class="btn btn-dark">Finalizar compra</button>
+{% else %}
+<p>Tu carrito está vacío. <a href="/">Ver productos</a></p>
+{% endif %}
+{% endblock %}
